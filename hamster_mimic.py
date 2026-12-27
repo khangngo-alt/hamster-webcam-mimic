@@ -75,10 +75,25 @@ def draw_levels(frame, levels, hands, face_name):
         cv2.putText(frame, text, position, cv2.FONT_HERSHEY_SIMPLEX, 0.9, (0, 200, 0), 2)
 
 
+def open_camera():
+    """Open the webcam, giving the person time to answer the permission question."""
+    for attempt in range(15):
+        camera = cv2.VideoCapture(0)
+        if camera.isOpened():
+            return camera
+        print("Waiting for the camera. If your computer asks for permission, click Allow.")
+        time.sleep(2)
+    return None
+
+
 def main():
+    camera = open_camera()
+    if camera is None:
+        print("The camera did not open. See 'If the camera does not open' in README.md.")
+        return
+
     faces = load_faces()
     face_tracker, hand_tracker = make_trackers()
-    camera = cv2.VideoCapture(0)
 
     current = "calm"
     candidate = "calm"
@@ -87,7 +102,7 @@ def main():
     while True:
         working, frame = camera.read()
         if not working:
-            print("No picture from the camera. Check that your terminal app has camera permission.")
+            print("The camera stopped sending pictures.")
             break
 
         frame = cv2.flip(frame, 1)

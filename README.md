@@ -29,7 +29,15 @@ python hamster_mimic.py
 
 On Windows, use `.venv\Scripts\activate` in place of the `source` line.
 
-The first time, macOS asks whether your terminal may use the camera. Allow it, then run the last line again if the camera did not start. Two windows open: "You" and "Hamster". Click one of them and press `q` to quit.
+The first time, macOS asks whether your terminal may use the camera. Click Allow, and the program carries on. Two windows open: "You" and "Hamster". Click one of them and press `q` to quit.
+
+### If the camera does not open
+
+1. Close other apps that use the camera, such as Zoom or FaceTime.
+2. On a Mac, open System Settings > Privacy & Security > Camera and turn on the app you typed the commands in, such as Terminal. Quit that app fully with Cmd+Q and open it again.
+3. If your app is not in that list, run `tccutil reset Camera`. This makes macOS forget the camera answer for every app, so each one asks again the next time it needs the camera.
+
+After reopening the terminal, run `cd hamster-webcam-mimic`, `source .venv/bin/activate` and `python hamster_mimic.py`.
 
 ## Make it more or less sensitive
 
