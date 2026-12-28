@@ -8,9 +8,9 @@ Your webcam watches your face and hands, and a hamster copies you.
 | Smile or open your mouth | `laughing` |
 | Clench your teeth and show the bottom row | `gritted_teeth` |
 | Lower your eyebrows and squint | `suspicious` |
-| Look down, as if writing | `writing` |
+| Tip your head down, as if writing | `writing` |
 | Hold up both hands | `six_seven` |
-| Make a finger heart (thumb and index finger crossed) | `finger_heart` |
+| Make a heart: thumb and index finger crossed, or both hands together | `finger_heart` |
 
 Everything runs on your own computer. The program does not save or upload your video.
 
@@ -41,7 +41,9 @@ After reopening the terminal, run `cd hamster-webcam-mimic`, `source .venv/bin/a
 
 ## Make it more or less sensitive
 
-The "You" window shows live numbers between 0 and 1. If your smile only reaches 0.30, lower `SMILE_LEVEL` in `expressions.py` to 0.25.
+The "You" window shows live numbers. If your smile only reaches 0.30, lower `SMILE_LEVEL` in `expressions.py` to 0.25.
+
+For the heart, watch `fingertip gap`: smaller means your thumb and index fingertip are closer. If your heart shows 0.75, raise `TOUCH_GAP` to 0.80.
 
 ## Change or add a hamster
 

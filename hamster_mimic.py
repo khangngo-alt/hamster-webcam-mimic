@@ -8,7 +8,7 @@ import mediapipe as mp
 from mediapipe.tasks import python as mp_tasks
 from mediapipe.tasks.python import vision
 
-from expressions import choose_face, summarize
+from expressions import choose_face, fingertip_gap, head_tilt, summarize
 
 FOLDER = Path(__file__).parent
 HAMSTER_HEIGHT = 600
@@ -33,6 +33,7 @@ def make_trackers():
         ),
         running_mode=vision.RunningMode.VIDEO,
         output_face_blendshapes=True,
+        output_facial_transformation_matrixes=True,
     )
     hand_options = vision.HandLandmarkerOptions(
         base_options=mp_tasks.BaseOptions(
@@ -54,21 +55,25 @@ def read_person(frame, face_tracker, hand_tracker, timestamp):
     hand_result = hand_tracker.detect_for_video(image, timestamp)
 
     scores = {}
+    tilt = 0
     if face_result.face_blendshapes:
         for shape in face_result.face_blendshapes[0]:
             scores[shape.category_name] = shape.score
+        tilt = head_tilt(face_result.facial_transformation_matrixes[0])
 
     height, width = frame.shape[:2]
     hands = []
     for points in hand_result.hand_landmarks:
         hands.append([(point.x * width, point.y * height) for point in points])
-    return summarize(scores), hands
+    return summarize(scores, tilt), hands
 
 
 def draw_levels(frame, levels, hands, face_name):
     """Write the live numbers on the camera picture."""
     lines = [f"{name}: {level:.2f}" for name, level in levels.items()]
     lines.append(f"hands: {len(hands)}")
+    for hand in hands:
+        lines.append(f"fingertip gap: {fingertip_gap(hand):.2f}")
     lines.append(f"hamster: {face_name}")
     for row, text in enumerate(lines):
         position = (20, 40 + row * 35)
