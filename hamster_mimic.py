@@ -9,6 +9,7 @@ from mediapipe.tasks import python as mp_tasks
 from mediapipe.tasks.python import vision
 
 from expressions import choose_face, fingertip_gap, head_tilt, summarize
+from hearts import HEARTS_PER_FRAME, draw_hearts, move_hearts, new_heart
 
 FOLDER = Path(__file__).parent
 HAMSTER_HEIGHT = 600
@@ -103,6 +104,7 @@ def main():
     current = "calm"
     candidate = "calm"
     frames_seen = 0
+    hearts = []
 
     while True:
         working, frame = camera.read()
@@ -123,9 +125,17 @@ def main():
         if frames_seen >= FRAMES_BEFORE_SWITCH:
             current = candidate
 
+        if current == "finger_heart":
+            for number in range(HEARTS_PER_FRAME):
+                hearts.append(new_heart())
+        hearts = move_hearts(hearts)
+
+        hamster = faces[current].copy()
+        draw_hearts(hamster, hearts)
+        draw_hearts(frame, hearts)
         draw_levels(frame, levels, hands, current)
         cv2.imshow("You", frame)
-        cv2.imshow("Hamster", faces[current])
+        cv2.imshow("Hamster", hamster)
 
         if cv2.waitKey(1) == ord("q"):
             break

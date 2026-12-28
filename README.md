@@ -12,6 +12,8 @@ Your webcam watches your face and hands, and a hamster copies you.
 | Hold up both hands | `six_seven` |
 | Make a heart: thumb and index finger crossed, or both hands together | `finger_heart` |
 
+Hold a heart sign and hearts float up both windows like balloons.
+
 Everything runs on your own computer. The program does not save or upload your video.
 
 ## Run it
@@ -53,5 +55,6 @@ To change a picture, replace the file in `faces/` and keep its name. To add one,
 
 - `hamster_mimic.py`: the program you run. Camera, tracking and windows.
 - `expressions.py`: the rules that pick a hamster.
+- `hearts.py`: the hearts that float up like balloons.
 - `faces/`: the hamster pictures.
 - `models/`: Google's ready-made MediaPipe face and hand models.
