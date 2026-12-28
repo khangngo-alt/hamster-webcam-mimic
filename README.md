@@ -12,7 +12,7 @@ Your webcam watches your face and hands, and a hamster copies you.
 | Hold up both hands | `six_seven` |
 | Make a heart: thumb and index finger crossed, or both hands together | `finger_heart` |
 
-Hold a heart sign and hearts float up both windows like balloons.
+Hold a heart sign and hearts float up your camera window like balloons.
 
 Everything runs on your own computer. The program does not save or upload your video.
 

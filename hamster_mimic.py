@@ -130,12 +130,10 @@ def main():
                 hearts.append(new_heart())
         hearts = move_hearts(hearts)
 
-        hamster = faces[current].copy()
-        draw_hearts(hamster, hearts)
         draw_hearts(frame, hearts)
         draw_levels(frame, levels, hands, current)
         cv2.imshow("You", frame)
-        cv2.imshow("Hamster", hamster)
+        cv2.imshow("Hamster", faces[current])
 
         if cv2.waitKey(1) == ord("q"):
             break
